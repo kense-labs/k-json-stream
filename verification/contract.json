@@ -1,0 +1,8 @@
+{
+  "scope": "从内存字节流逐个消费空白分隔的 JSON 值，保留原文。非法或不完整时游标不前进。",
+  "domain": "0 到 31 的整数，合法空白与非法粘连后缀。",
+  "mutant": [
+    "    if end < text.len && !contains(\" \\t\\n\\r\", text[end]) { c.error = end; return false; }",
+    "    if end > text.len && !contains(\" \\t\\n\\r\", text[end]) { c.error = end; return false; }"
+  ]
+}
