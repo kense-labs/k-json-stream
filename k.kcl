@@ -1,6 +1,6 @@
 package {
     name = "json_stream"
-    version = "0.2.2"
+    version = "0.3.0"
     license = "MIT"
     edition = "2026"
     description = "K0224 K 流式读取 (数据格式与安全 / 结构化数据)"

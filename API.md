@@ -1,15 +1,16 @@
-# 流式读取接口草案
+# `json_stream` API
 
-建议导入名为 `json_stream`。以下为讨论用伪签名，未承诺 K ABI。
+Namespace: `json_stream`
 
-```text
-next_token(input, options) -> Result
-stream_diagnostic(error) -> Diagnostic
-```
+## Types
 
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 文档节点与选项，首个夹具使用「为流式读取构造最小有效文档节点与选项，调用 next_token。对照组覆盖对象、数组、空值和 Unicode 键」 |
-| 成功 | 返回节点或结构化错误，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。嵌套超限时终止并报告路径 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
+- `struct Cursor { offset: i64 = 0, error: i64 = -1 }`
+
+## Public Functions
+
+- `stream_diagnostic(c: Cursor&) -> i64` — Returns the last error byte offset, or `-1` if no error.
+- `reset(c: Cursor&)` — Resets cursor `offset` to `0` and `error` to `-1`.
+- `has_more(c: Cursor&, text: const u8[:]) -> bool` — Returns `true` if another non-whitespace token exists from `c.offset`.
+- `next_span(c: Cursor&, text: const u8[:]) -> i64, i64, bool` — Advances `c` over the next whitespace-delimited JSON value and returns its `(start, end, ok)` byte span without copying.
+- `next_token(c: Cursor&, text: const u8[:], out: u8[>..]&) -> bool` — Advances `c` over the next whitespace-delimited JSON value and appends its slice to `out`.
+- `count_tokens(text: const u8[:]) -> i64, bool` — Counts all whitespace-delimited JSON values in `text`, returning `(count, all_valid)`.
