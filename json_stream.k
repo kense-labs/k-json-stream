@@ -4,7 +4,7 @@ import std;
 import json;
 
 struct Cursor { offset: i64 = 0, error: i64 = -1 }
-fn stream_diagnostic(c: Cursor&) -> i64 { return c.error; }
+inline fn stream_diagnostic(c: Cursor&) -> i64 { return c.error; }
 fn next_token(c: Cursor&, text: const u8[:], out: u8[>..]&) -> bool {
     if c.offset < 0 || c.offset >= text.len { c.error = c.offset; return false; }
     var r = json::reader(text); r.pos = c.offset; json::peek(r); let start = r.pos;
