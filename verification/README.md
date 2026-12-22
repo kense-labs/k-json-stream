@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `fb43f4daa91e1f50390b57d0bef0b0bd4b6a6b5a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2b5c8331a3fa6d0923bc4291e4a2a8c9fcb6797f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为从内存字节流逐个消费空白分隔的 JSON 值，保留原文。非法或不完整时游标不前进。
-- [独立判据及枚举](model.k) 生成 64 个观察值，期望为真的有 32 个，为假的有 32 个。
+- [独立判据及枚举](model.k) 生成 65 个观察值，期望为真的有 33 个，为假的有 32 个。
 - 输入边界为0 到 31 的整数，合法空白与非法粘连后缀。
-- 契约文件 SHA-256 为 `b1328eec7ff78bb5f593d9c19691260cb38da499dbf12e291a88d220379bd951`。
+- 契约文件 SHA-256 为 `7f43e4c884a46a8017804888349311147d86668103d5ac8e1137cebdd40af931`。
 
 ## 结果
 
 ```text
-states: 127 generated, 64 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=63 Evaluate=63
-VERDICT: PASS
 states: 129 generated, 65 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=64 Evaluate=64
+VERDICT: PASS
+states: 131 generated, 66 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=65 Evaluate=65
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if end < text.len && !contains(" \t\n\r", text[end]) { c.error = end; return false; }` 改为 `    if end > text.len && !contains(" \t\n\r", text[end]) { c.error = end; return false; }` 后，第 32 号观察值出现反例。预期 0，实际 1，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if end < text.len && !is_ws(text[end]) { c.error = end; return -1, -1, false; }` 改为 `if end > text.len && !is_ws(text[end]) { c.error = end; return -1, -1, false; }` 后，第 32 号观察值出现反例。预期 0，实际 1，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
