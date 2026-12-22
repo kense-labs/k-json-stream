@@ -2,7 +2,14 @@
   "scope": "从内存字节流逐个消费空白分隔的 JSON 值，保留原文。非法或不完整时游标不前进。",
   "domain": "0 到 31 的整数，合法空白与非法粘连后缀。",
   "mutant": [
-    "    if end < text.len && !contains(\" \\t\\n\\r\", text[end]) { c.error = end; return false; }",
-    "    if end > text.len && !contains(\" \\t\\n\\r\", text[end]) { c.error = end; return false; }"
-  ]
+    "if end < text.len && !is_ws(text[end]) { c.error = end; return -1, -1, false; }",
+    "if end > text.len && !is_ws(text[end]) { c.error = end; return -1, -1, false; }"
+  ],
+  "verifiedBounds": {
+    "full": 65,
+    "prefix": 64,
+    "previousFull": 64,
+    "previousSource": "fb43f4daa91e1f50390b57d0bef0b0bd4b6a6b5a",
+    "preservedRowsSha256": "81ef327a185b9ccaf3f05b53f9eac0c76d018bea7b263ab9dfa7ee8fac4b0f88"
+  }
 }
